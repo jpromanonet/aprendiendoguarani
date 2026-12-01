@@ -484,6 +484,74 @@ export const classNotes: Record<string, ClassNotes> = {
       },
     ],
   },
+
+  'clase-13': {
+    classSlug: 'clase-13',
+    title: 'Apuntes de clase',
+    intro:
+      'La 13 fue asincrónica (23/11/2026). En la presencial siguiente se repasó vocabulario de esa lámina.',
+    groups: [
+      {
+        title: 'Repaso escuchado después (Jasy)',
+        items: [
+          'Jasy = luna / mes: el satélite en sí.',
+          'Ñasaindy = luz o resplandor de la luna (brillo + jasy).',
+          'Jasy Jaterê / Jasy Jatere = “fragmento de luna” / luna pequeña.',
+        ],
+      },
+    ],
+  },
+
+  'clase-14': {
+    classSlug: 'clase-14',
+    title: 'Apuntes de clase',
+    intro: 'Notas de la 14.ª clase (30/11/2026): repaso antes del trabajo final.',
+    groups: [
+      {
+        title: 'Trabajo final',
+        items: [
+          'Es un Google Forms; se puede hacer a carpeta abierta.',
+          'Una vez enviado, ya está: no se reabre.',
+          'Hace falta 60% para aprobar; si se llega a menos, hay trabajo extra / recuperatorio.',
+          'Si aparece un CUADRADO al lado de las respuestas, hay MÁS DE UNA respuesta correcta.',
+          'Se puede consultar a las docentes sobre consignas, no sobre las respuestas.',
+        ],
+      },
+      {
+        title: 'Ejemplo de TP / imagen del form',
+        items: [
+          'Las palabras en azul del costado son ejemplos de nasales tramposas: terminan en vocal pero son nasales por la M.',
+          'Tupãokuéra también es correcto (corrección pedida para esa imagen).',
+          'Los cuadrados aparecen porque hay varias respuestas correctas: es una pista.',
+          'Se repasó el Google Form de la clase 7 (ejemplo resuelto).',
+        ],
+      },
+      {
+        title: 'Posibles trampas',
+        items: [
+          'Los adjetivos calificativos NO se pluralizan. Ej.: los perros lindos → Jaguakuéra porã (no “porãnguéra”).',
+          'No confundir adverbio con adjetivo: Jaguakuéra oke porã = los perros duermen bien/bonito (porã describe la acción).',
+        ],
+      },
+      {
+        title: 'Repaso clase 10 y redundancia',
+        items: [
+          'La tarea de la clase 10 se resolvió en la presencial 12.',
+          'Posible punto de TP: una oración en español y debajo dos traducciones (una con ha y otra con o); hay que marcar la correcta.',
+          'El guaraní a menudo es redundante. Ej.: che sýpe guarã — -pe y guarã apuntan al destinatario/finalidad y conviven así.',
+          'Che sýpe guarã también es una canción conocida.',
+          'Otro ejemplo de refuerzo: eju (vení) → ejumi (vení por favor) → ejumikéna (vení por favor, por favor).',
+        ],
+      },
+      {
+        title: 'Repaso clase 13',
+        items: [
+          'Diferencia Jasy (luna/mes) vs Ñasaindy (luz/resplandor de la luna).',
+          'Jasy Jaterê = fragmento de luna / luna pequeña.',
+        ],
+      },
+    ],
+  },
 }
 
 export function getClassNotes(classSlug: string) {

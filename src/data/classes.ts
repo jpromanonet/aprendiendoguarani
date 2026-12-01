@@ -2391,6 +2391,309 @@ export const classes: ClassLesson[] = [
       },
     ],
   },
+  {
+    id: 13,
+    slug: 'clase-13',
+    title: 'Clase 13',
+    date: 'Lunes 23 de noviembre de 2026',
+    subtitle: 'Sustantivos, pluralización, oraciones y tiempos',
+    summary:
+      'Clase asincrónica: nombrar sustantivos en láminas, unir imágenes con palabras, corregir grafía, marcar plurales correctos, elegir oraciones según imágenes, indicar tiempos verbales y completar con posposiciones.',
+    themes: ['Sustantivos', 'Plural', 'Tiempos', 'Posposiciones'],
+    sections: [
+      {
+        type: 'figure',
+        title: '1. Nombro los sustantivos',
+        image: '/clase13/ej1-sustantivos.png',
+        caption: 'Escribí el nombre en guaraní debajo de cada imagen.',
+      },
+      {
+        type: 'figure',
+        title: '1. Lámina resuelta',
+        image: '/clase13/ej1-sustantivos-resuelto.png',
+        caption: 'Misma lámina con la clave de respuestas.',
+      },
+      {
+        type: 'solved',
+        title: '1. Respuestas — sustantivos',
+        intro: 'De izquierda a derecha, de arriba hacia abajo.',
+        groups: [
+          {
+            title: 'Clave',
+            items: [
+              { prompt: 'León', answers: ['Leõ'] },
+              { prompt: 'Perro', answers: ['Jagua'] },
+              { prompt: 'Luna', answers: ['Jasy'] },
+              { prompt: 'Árbol', answers: ['Yvyra'] },
+              { prompt: 'Tortuga', answers: ['Karumbe'] },
+              { prompt: 'Gato', answers: ['Mbarakaja'] },
+              { prompt: 'Lombriz', answers: ['Taso'] },
+              { prompt: 'Hormiga', answers: ['Tahýi'] },
+              { prompt: 'Serpiente', answers: ['Mbói'] },
+              { prompt: 'Colibrí', answers: ['Mainumby'] },
+              { prompt: 'Cerdo', answers: ['Kure'] },
+              { prompt: 'Vaca', answers: ['Vaka'] },
+              { prompt: 'Elefante', answers: ['Mborerotochu'] },
+              { prompt: 'Escarabajo', answers: ['Lembu'] },
+              { prompt: 'Mariposa', answers: ['Panambi'] },
+              { prompt: 'Rana', answers: ["Ju'i"] },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'figure',
+        title: '2. Unir con flechas',
+        image: '/clase13/ej2-unir-flechas.png',
+        caption: 'Uní cada imagen con el sustantivo que corresponda.',
+      },
+      {
+        type: 'figure',
+        title: '2. Lámina resuelta',
+        image: '/clase13/ej2-unir-flechas-resuelto.png',
+        caption: 'Uniones correctas marcadas con colores.',
+      },
+      {
+        type: 'solved',
+        title: '2. Respuestas — unir con flechas',
+        groups: [
+          {
+            title: 'Pares',
+            items: [
+              { prompt: 'Carne', answers: ["So'o"] },
+              { prompt: 'Pan', answers: ['Mbujape'] },
+              { prompt: 'Porotos / frijoles', answers: ['Kumanda'] },
+              { prompt: 'Leche', answers: ['Kamby'] },
+              { prompt: 'Agua', answers: ['Y'] },
+              { prompt: 'Huevos', answers: ["Ryguasurupi'a"] },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'exercise',
+        title: '3. Corregir la grafía',
+        prompt: 'Corregí según la gramática del guaraní.',
+        items: [
+          { prompt: 'Cabajú.', answer: 'Kavaju.', hint: 'c/b → k/v' },
+          { prompt: 'Vaca.', answer: 'Vaka.', hint: 'c → k' },
+          { prompt: 'Zapatu.', answer: 'Sapatu.', hint: 'z → s' },
+          { prompt: 'Ryguasus.', answer: 'Ryguasu.', hint: 'sin -s de plural castellano' },
+        ],
+      },
+      {
+        type: 'exercise',
+        title: '4. Plurales correctos',
+        prompt: 'Marcá los que estén correctamente pluralizados (kuéra / nguéra).',
+        items: [
+          {
+            prompt: 'a) Ovetãkuéra  /  b) Ovetãnguéra',
+            answer: 'b) Ovetãnguéra',
+            hint: 'termina en ã nasal → nguéra',
+          },
+          {
+            prompt: "a) Ñati'ũnguéra  /  b) Ñati'ũkuéra",
+            answer: "a) Ñati'ũnguéra",
+            hint: 'termina en ũ nasal → nguéra',
+          },
+          {
+            prompt: 'c) Ñanakuéra  /  b) Ñananguéra',
+            answer: 'c) Ñanakuéra',
+            hint: 'termina en a oral → kuéra',
+          },
+        ],
+      },
+      {
+        type: 'figure',
+        title: '5. Imagen A — mate',
+        image: '/clase13/ej5-mate.png',
+        caption: 'Observá la imagen y encerrá las oraciones que mejor la describen.',
+      },
+      {
+        type: 'figure',
+        title: '5. Imagen A — resuelta',
+        image: '/clase13/ej5-mate-resuelto.png',
+      },
+      {
+        type: 'solved',
+        title: '5. Respuestas — imagen A',
+        groups: [
+          {
+            title: 'Dos mujeres cebando mate',
+            items: [
+              {
+                prompt: 'Oraciones correctas',
+                answers: [
+                  "1. Ha'ekuéra oguapy ha oka'ay'u.",
+                  "4. Oguapy ha oka'ay'u hikuái.",
+                ],
+                note: 'Plural (ellas) + sentarse + tomar mate. La 5 tiene errores de grafía.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'figure',
+        title: '5. Imagen B — despertar',
+        image: '/clase13/ej5-despertar.png',
+      },
+      {
+        type: 'figure',
+        title: '5. Imagen B — resuelta',
+        image: '/clase13/ej5-despertar-resuelto.png',
+      },
+      {
+        type: 'solved',
+        title: '5. Respuestas — imagen B',
+        groups: [
+          {
+            title: 'Niña al despertar',
+            items: [
+              {
+                prompt: 'Oraciones correctas',
+                answers: [
+                  '3. Mitãkuña opáy ha opukavy.',
+                  "5. Ha'e opáy ha opukavy.",
+                ],
+                note: 'Despierta y sonríe / se ríe.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'figure',
+        title: '5. Imagen C — baño',
+        image: '/clase13/ej5-bano.png',
+      },
+      {
+        type: 'figure',
+        title: '5. Imagen C — resuelta',
+        image: '/clase13/ej5-bano-resuelto.png',
+      },
+      {
+        type: 'solved',
+        title: '5. Respuestas — imagen C',
+        groups: [
+          {
+            title: 'Niño bañándose',
+            items: [
+              {
+                prompt: 'Oraciones correctas',
+                answers: [
+                  "4. Ha'e ojahu porã.",
+                  "5. Mitãkuimba'e ojahu.",
+                ],
+                note: 'Él / el niño se baña (bien).',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        type: 'exercise',
+        title: '6. Tiempo verbal',
+        prompt: 'Indicá en qué tiempo verbal está cada oración.',
+        items: [
+          {
+            prompt: "Che akarúkuri so'o che rembireko ndive.",
+            answer: 'Pasado reciente (-kuri).',
+          },
+          {
+            prompt: 'Ore roguatáta plaza-pe.',
+            answer: 'Futuro (-ta).',
+          },
+          {
+            prompt: "Che membykuña ojerokýra'e Hoséndi.",
+            answer: "Pasado lejano / narrativo (-ra'e).",
+          },
+          {
+            prompt: 'Kuehe ambue ajapo milanesa.',
+            answer: 'Pasado por adverbio de tiempo (kuehe ambue = anteayer), sin morfema -kuri/-ra’e.',
+          },
+          {
+            prompt: "Che ru ombopuse mbaraka ha che apurahéise.",
+            answer: 'Deseo / querer (-se).',
+          },
+          {
+            prompt: "Che rovaja, che taita ha che jarýi oka'ay'úta chendive.",
+            answer: 'Futuro (-ta).',
+          },
+        ],
+      },
+      {
+        type: 'exercise',
+        title: '7. Completar con posposiciones',
+        prompt: 'Completá las oraciones con la expresión de lugar o tiempo.',
+        items: [
+          {
+            prompt: "Mbarakaja sa'yju okéta __________ (debajo de la cama)",
+            answer: 'tupa guýpe / tupaguýpe',
+          },
+          {
+            prompt: "Mitãnguéra ojupíma __________ (sobre la mesa)",
+            answer: 'mesa ári',
+          },
+          {
+            prompt: 'Ñande jaguatákuri __________ (por el campo)',
+            answer: 'ñú rupi',
+          },
+          {
+            prompt: 'Ambere ojupi __________ (por el árbol)',
+            answer: 'yvyráre',
+          },
+          {
+            prompt: "Che aka'ay'use __________ (desde la mañana hasta la noche)",
+            answer: "ko'ẽ guive pytũ meve / pyhare peve",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 14,
+    slug: 'clase-14',
+    title: 'Clase 14',
+    date: 'Lunes 30 de noviembre de 2026',
+    subtitle: 'Material de clase pendiente',
+    summary:
+      'Clase activa con apuntes de repaso previo al trabajo final. El PDF, las tareas resueltas y los audios se suman cuando estén disponibles.',
+    themes: ['Apuntes', 'Repaso', 'Trabajo final'],
+    sections: [
+      {
+        type: 'text',
+        title: 'Material de la clase',
+        body: [
+          'Esta clase ya está activa con los apuntes abajo.',
+          'El contenido formal (PDF, tareas resueltas y audios) se va a armar cuando estén esos archivos.',
+        ],
+      },
+      {
+        type: 'cards',
+        title: 'Desde los apuntes — lo que mostraban las imágenes',
+        intro:
+          'En el cuaderno había capturas del ejemplo de TP / Google Form. Acá va pasado a texto.',
+        items: [
+          {
+            title: 'Palabras en azul (nasales “tramposas”)',
+            body: 'En la lámina, las palabras del costado en azul son ejemplos de nasales tramposas: terminan en vocal pero son nasales porque llevan M (u otra marca nasal) en la palabra.',
+            tone: 'river',
+          },
+          {
+            title: 'Tupão / plural',
+            body: 'En la imagen del ejercicio, también es correcto Tupãokuéra (además de otras formas válidas que aparezcan). Los cuadrados al lado de opciones indican que hay más de una respuesta correcta.',
+            tone: 'sun',
+          },
+          {
+            title: 'Pista visual del form',
+            body: 'Si aparece un cuadrado al lado de las respuestas, es una pista: hay varias respuestas correctas (no es opción única).',
+            tone: 'mint',
+          },
+        ],
+      },
+    ],
+  },
 ]
 
 export function getClassBySlug(slug: string) {

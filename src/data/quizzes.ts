@@ -750,6 +750,84 @@ export const quizzes: Record<string, ClassQuiz> = {
       },
     ],
   },
+  'clase-13': {
+    classSlug: 'clase-13',
+    title: 'Autoevaluación — Clase 13',
+    maxAttempts: DEFAULT_QUIZ_MAX_ATTEMPTS,
+    passScore: QUIZ_PASS_SCORE,
+    questions: [
+      {
+        id: 'c13-q1',
+        prompt: '¿Cómo se dice “luna” en guaraní?',
+        options: [
+          { id: 'a', label: 'Yvyra' },
+          { id: 'b', label: 'Jasy' },
+          { id: 'c', label: 'Kamby' },
+        ],
+        correctOptionId: 'b',
+      },
+      {
+        id: 'c13-q2',
+        prompt: '¿Cuál es el plural correcto de Ovetã?',
+        options: [
+          { id: 'a', label: 'Ovetãkuéra' },
+          { id: 'b', label: 'Ovetãnguéra' },
+          { id: 'c', label: 'Ovetãs' },
+        ],
+        correctOptionId: 'b',
+      },
+      {
+        id: 'c13-q3',
+        prompt: 'Cabajú corregido según la grafía guaraní es…',
+        options: [
+          { id: 'a', label: 'Kavaju' },
+          { id: 'b', label: 'Cabayu' },
+          { id: 'c', label: 'Kapaju' },
+        ],
+        correctOptionId: 'a',
+      },
+      {
+        id: 'c13-q4',
+        prompt: "¿Qué une con la imagen de la carne?",
+        options: [
+          { id: 'a', label: 'Mbujape' },
+          { id: 'b', label: "So'o" },
+          { id: 'c', label: 'Kumanda' },
+        ],
+        correctOptionId: 'b',
+      },
+      {
+        id: 'c13-q5',
+        prompt: 'En “Ore roguatáta plaza-pe”, el tiempo es…',
+        options: [
+          { id: 'a', label: 'Pasado reciente (-kuri)' },
+          { id: 'b', label: 'Futuro (-ta)' },
+          { id: 'c', label: 'Deseo (-se)' },
+        ],
+        correctOptionId: 'b',
+      },
+      {
+        id: 'c13-q6',
+        prompt: '“Debajo de la cama” se completa con…',
+        options: [
+          { id: 'a', label: 'mesa ári' },
+          { id: 'b', label: 'tupa guýpe' },
+          { id: 'c', label: 'ñú rupi' },
+        ],
+        correctOptionId: 'b',
+      },
+      {
+        id: 'c13-q7',
+        prompt: '¿Cuál describe bien a dos personas sentadas tomando mate?',
+        options: [
+          { id: 'a', label: "Ha'ekuéra oguapy ha oka'ay'u." },
+          { id: 'b', label: "Ha'e ombopu mbaraka." },
+          { id: 'c', label: "Mitãkuimba'e ojahu." },
+        ],
+        correctOptionId: 'a',
+      },
+    ],
+  },
 }
 
 export function getQuiz(classSlug: string) {
