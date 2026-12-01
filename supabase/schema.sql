@@ -81,6 +81,10 @@ create policy "assess_insert_own" on public.self_assessments
 
 create policy "certs_select_own" on public.certificates
   for select using (auth.uid() = user_id);
+create policy "certs_insert_own" on public.certificates
+  for insert with check (auth.uid() = user_id);
+create policy "certs_update_own" on public.certificates
+  for update using (auth.uid() = user_id);
 
 -- Crear perfil al registrarse
 create or replace function public.handle_new_user()

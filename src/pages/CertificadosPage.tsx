@@ -10,6 +10,11 @@ import {
   nivel1CertificateQuizSlugs,
   slugsForLevel,
 } from '../data/nivel1'
+import {
+  downloadCertificatePdf,
+  issueCertificate,
+  makeCertificateCode,
+} from '../lib/certificates'
 import { fetchProgress } from '../lib/progress'
 import { supabase } from '../lib/supabase'
 import type { Certificate, LessonProgress, SelfAssessment } from '../types/database'
@@ -23,11 +28,12 @@ function formatCertDate(iso: string) {
 }
 
 export function CertificadosPage() {
-  const { configured, loading, user } = useAuth()
+  const { configured, loading, user, profile } = useAuth()
   const [rows, setRows] = useState<LessonProgress[]>([])
   const [assessments, setAssessments] = useState<SelfAssessment[]>([])
   const [certificates, setCertificates] = useState<Certificate[]>([])
   const [error, setError] = useState<string | null>(null)
+  const [busySlug, setBusySlug] = useState<string | null>(null)
 
   useEffect(() => {
     if (!user || !supabase) return
@@ -43,6 +49,13 @@ export function CertificadosPage() {
       })
       .catch((err: Error) => setError(err.message))
   }, [user])
+
+  const studentName =
+    profile?.display_name?.trim() ||
+    user?.user_metadata?.full_name ||
+    user?.user_metadata?.name ||
+    user?.email?.split('@')[0] ||
+    'Estudiante'
 
   const bySlug = useMemo(() => new Map(rows.map((row) => [row.class_slug, row])), [rows])
   const nivel1QuizReady = hasPassedAllNivel1Quizzes(assessments)
@@ -61,11 +74,44 @@ export function CertificadosPage() {
       }),
     [bySlug],
   )
-  const earnedLevelCerts = levelStats.filter((level) =>
+  const availableLevels = levelStats.filter((level) => level.total > 0)
+  const earnedAvailableCerts = availableLevels.filter((level) =>
     certificates.some((item) => item.level_slug === level.nivel.slug),
   ).length
   const finalCert = certificates.find((item) => item.level_slug === COURSE_CERTIFICATE_SLUG)
-  const finalReady = levelStats.length > 0 && earnedLevelCerts === levelStats.length
+  const finalReady =
+    availableLevels.length > 0 &&
+    availableLevels.every(
+      (level) =>
+        certificates.some((item) => item.level_slug === level.nivel.slug) ||
+        (level.nivel.slug === NIVEL_1_SLUG && nivel1QuizReady),
+    )
+
+  async function ensureAndDownload(levelSlug: string) {
+    if (!user) return
+    setBusySlug(levelSlug)
+    setError(null)
+    try {
+      let cert = certificates.find((item) => item.level_slug === levelSlug)
+      if (!cert) {
+        cert = await issueCertificate({ userId: user.id, levelSlug })
+        setCertificates((prev) => {
+          const without = prev.filter((item) => item.level_slug !== levelSlug)
+          return [...without, cert!]
+        })
+      }
+      downloadCertificatePdf({
+        studentName: String(studentName),
+        levelSlug,
+        code: cert.code || makeCertificateCode(user.id, levelSlug),
+        issuedAt: cert.issued_at,
+      })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo generar el certificado.')
+    } finally {
+      setBusySlug(null)
+    }
+  }
 
   return (
     <div className="cert-page">
@@ -73,8 +119,8 @@ export function CertificadosPage() {
         <p className="eyebrow light">Niveles y cierre del curso</p>
         <h1>Certificados</h1>
         <p className="lede">
-          El de Nivel 1 se habilita al aprobar la autoevaluación de la clase {NIVEL_1_LAST_QUIZ_CLASS}.
-          El del curso completo, cuando estén todos los niveles.
+          Cada nivel completado se puede descargar. El de Nivel 1 se habilita al aprobar la
+          autoevaluación de la clase {NIVEL_1_LAST_QUIZ_CLASS}.
         </p>
         <Link className="resource-back" to="/cuenta">
           ← Volver al perfil
@@ -86,7 +132,7 @@ export function CertificadosPage() {
       ) : !user ? (
         <section className="profile-panel cert-panel">
           <p className="lede">
-            <Link to="/cuenta">Ingresá</Link> para ver tus certificados.
+            <Link to="/cuenta">Ingresá</Link> para ver y descargar tus certificados.
           </p>
         </section>
       ) : (
@@ -99,8 +145,9 @@ export function CertificadosPage() {
                 nivel.slug === NIVEL_1_SLUG
                   ? nivel1QuizReady
                   : total > 0 && done >= total
+              const canDownload = Boolean(issued || ready)
               return (
-                <article key={nivel.slug} className={`cert-card ${issued || ready ? 'earned' : ''}`}>
+                <article key={nivel.slug} className={`cert-card ${canDownload ? 'earned' : ''}`}>
                   <span className="cert-kicker">
                     {issued ? 'Emitido' : ready ? 'Listo' : 'Certificado'}
                   </span>
@@ -109,16 +156,11 @@ export function CertificadosPage() {
                     <>
                       <em>{formatCertDate(issued.issued_at)}</em>
                       <span className="cert-code">{issued.code}</span>
-                      {issued.pdf_url ? (
-                        <a href={issued.pdf_url} target="_blank" rel="noreferrer">
-                          Ver certificado
-                        </a>
-                      ) : null}
                     </>
                   ) : ready ? (
                     <em>
                       Aprobaste las autoevaluaciones hasta la clase {NIVEL_1_LAST_QUIZ_CLASS}. Ya
-                      podés recibir el certificado de este nivel.
+                      podés descargar el certificado.
                     </em>
                   ) : nivel.slug === NIVEL_1_SLUG ? (
                     <em>
@@ -131,30 +173,47 @@ export function CertificadosPage() {
                   ) : (
                     <em>Cuando se publique este nivel</em>
                   )}
+                  {canDownload ? (
+                    <button
+                      type="button"
+                      className="cert-download-btn"
+                      disabled={busySlug === nivel.slug}
+                      onClick={() => void ensureAndDownload(nivel.slug)}
+                    >
+                      {busySlug === nivel.slug ? 'Generando…' : 'Descargar PDF'}
+                    </button>
+                  ) : null}
                 </article>
               )
             })}
             <article className={`cert-card cert-final ${finalCert || finalReady ? 'earned' : ''}`}>
-              <span className="cert-kicker">{finalCert || finalReady ? 'Emitido' : 'Certificado final'}</span>
+              <span className="cert-kicker">
+                {finalCert ? 'Emitido' : finalReady ? 'Listo' : 'Certificado final'}
+              </span>
               <strong>Curso completo</strong>
               {finalCert ? (
                 <>
                   <em>{formatCertDate(finalCert.issued_at)}</em>
                   <span className="cert-code">{finalCert.code}</span>
-                  {finalCert.pdf_url ? (
-                    <a href={finalCert.pdf_url} target="_blank" rel="noreferrer">
-                      Ver certificado
-                    </a>
-                  ) : null}
                 </>
               ) : finalReady ? (
-                <em>Reuniste los certificados de todos los niveles.</em>
+                <em>Reuniste los certificados de los niveles publicados. Ya podés descargarlo.</em>
               ) : (
                 <em>
-                  Se emite al tener los certificados de todos los niveles. {earnedLevelCerts} de{' '}
-                  {levelStats.length}.
+                  Se habilita al completar los niveles publicados. {earnedAvailableCerts} de{' '}
+                  {availableLevels.length || 1}.
                 </em>
               )}
+              {finalCert || finalReady ? (
+                <button
+                  type="button"
+                  className="cert-download-btn"
+                  disabled={busySlug === COURSE_CERTIFICATE_SLUG}
+                  onClick={() => void ensureAndDownload(COURSE_CERTIFICATE_SLUG)}
+                >
+                  {busySlug === COURSE_CERTIFICATE_SLUG ? 'Generando…' : 'Descargar PDF'}
+                </button>
+              ) : null}
             </article>
           </div>
         </section>

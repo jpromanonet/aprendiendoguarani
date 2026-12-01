@@ -27,8 +27,9 @@
 ## Reglas de negocio
 
 - Nivel 1 = **14 clases** (la 15 es entrega de diplomas, no hay clase de contenido)
-- Certificado de Nivel 1 al aprobar la **última autoevaluación (clase 13)**
-- Certificado final (`curso`) cuando están emitidos los certificados de todos los niveles
+- Certificado de Nivel 1 al aprobar la **última autoevaluación (clase 13)** — se puede **descargar en PDF**
+- Certificado final (`curso`) cuando están los certificados de los niveles publicados — también descargable
+- Si el proyecto Supabase ya existía, corré también `supabase/migrate_certificates_download.sql`
 - Autoevaluación: historial de intentos por clase (configurable en `src/data/quizzes.ts`)
 - Aprobado desde **70%**
 - Cada alumno solo ve su data (RLS)
