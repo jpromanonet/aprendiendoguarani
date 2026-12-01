@@ -12,6 +12,7 @@ import {
 } from '../data/nivel1'
 import {
   downloadCertificatePdf,
+  hasCompletedAllModules,
   issueCertificate,
   makeCertificateCode,
 } from '../lib/certificates'
@@ -74,21 +75,18 @@ export function CertificadosPage() {
       }),
     [bySlug],
   )
-  const availableLevels = levelStats.filter((level) => level.total > 0)
-  const earnedAvailableCerts = availableLevels.filter((level) =>
+  const earnedLevelCerts = levelStats.filter((level) =>
     certificates.some((item) => item.level_slug === level.nivel.slug),
   ).length
   const finalCert = certificates.find((item) => item.level_slug === COURSE_CERTIFICATE_SLUG)
-  const finalReady =
-    availableLevels.length > 0 &&
-    availableLevels.every(
-      (level) =>
-        certificates.some((item) => item.level_slug === level.nivel.slug) ||
-        (level.nivel.slug === NIVEL_1_SLUG && nivel1QuizReady),
-    )
+  const finalReady = hasCompletedAllModules(certificates, nivel1QuizReady)
 
   async function ensureAndDownload(levelSlug: string) {
     if (!user) return
+    if (levelSlug === COURSE_CERTIFICATE_SLUG && !finalReady) {
+      setError('El certificado de curso completo se habilita al terminar los 4 módulos.')
+      return
+    }
     setBusySlug(levelSlug)
     setError(null)
     try {
@@ -100,7 +98,7 @@ export function CertificadosPage() {
           return [...without, cert!]
         })
       }
-      downloadCertificatePdf({
+      await downloadCertificatePdf({
         studentName: String(studentName),
         levelSlug,
         code: cert.code || makeCertificateCode(user.id, levelSlug),
@@ -119,8 +117,8 @@ export function CertificadosPage() {
         <p className="eyebrow light">Niveles y cierre del curso</p>
         <h1>Certificados</h1>
         <p className="lede">
-          Cada nivel completado se puede descargar. El de Nivel 1 se habilita al aprobar la
-          autoevaluación de la clase {NIVEL_1_LAST_QUIZ_CLASS}.
+          Cada módulo completado se puede descargar. El de curso completo, solo cuando termines los
+          4 módulos.
         </p>
         <Link className="resource-back" to="/cuenta">
           ← Volver al perfil
@@ -160,7 +158,7 @@ export function CertificadosPage() {
                   ) : ready ? (
                     <em>
                       Aprobaste las autoevaluaciones hasta la clase {NIVEL_1_LAST_QUIZ_CLASS}. Ya
-                      podés descargar el certificado.
+                      podés descargar el certificado del módulo.
                     </em>
                   ) : nivel.slug === NIVEL_1_SLUG ? (
                     <em>
@@ -171,7 +169,7 @@ export function CertificadosPage() {
                       {done} de {total} clases
                     </em>
                   ) : (
-                    <em>Cuando se publique este nivel</em>
+                    <em>Cuando se publique este módulo</em>
                   )}
                   {canDownload ? (
                     <button
@@ -186,34 +184,36 @@ export function CertificadosPage() {
                 </article>
               )
             })}
-            <article className={`cert-card cert-final ${finalCert || finalReady ? 'earned' : ''}`}>
+            <article className={`cert-card cert-final ${finalReady ? 'earned' : ''}`}>
               <span className="cert-kicker">
-                {finalCert ? 'Emitido' : finalReady ? 'Listo' : 'Certificado final'}
+                {finalCert && finalReady ? 'Emitido' : finalReady ? 'Listo' : 'Certificado final'}
               </span>
               <strong>Curso completo</strong>
-              {finalCert ? (
+              {finalReady ? (
                 <>
-                  <em>{formatCertDate(finalCert.issued_at)}</em>
-                  <span className="cert-code">{finalCert.code}</span>
+                  {finalCert ? (
+                    <>
+                      <em>{formatCertDate(finalCert.issued_at)}</em>
+                      <span className="cert-code">{finalCert.code}</span>
+                    </>
+                  ) : (
+                    <em>Completaste los 4 módulos. Ya podés descargar el certificado del curso.</em>
+                  )}
+                  <button
+                    type="button"
+                    className="cert-download-btn"
+                    disabled={busySlug === COURSE_CERTIFICATE_SLUG}
+                    onClick={() => void ensureAndDownload(COURSE_CERTIFICATE_SLUG)}
+                  >
+                    {busySlug === COURSE_CERTIFICATE_SLUG ? 'Generando…' : 'Descargar PDF'}
+                  </button>
                 </>
-              ) : finalReady ? (
-                <em>Reuniste los certificados de los niveles publicados. Ya podés descargarlo.</em>
               ) : (
                 <em>
-                  Se habilita al completar los niveles publicados. {earnedAvailableCerts} de{' '}
-                  {availableLevels.length || 1}.
+                  Se habilita al terminar los 4 módulos. Por ahora: {earnedLevelCerts} de{' '}
+                  {levels.length}.
                 </em>
               )}
-              {finalCert || finalReady ? (
-                <button
-                  type="button"
-                  className="cert-download-btn"
-                  disabled={busySlug === COURSE_CERTIFICATE_SLUG}
-                  onClick={() => void ensureAndDownload(COURSE_CERTIFICATE_SLUG)}
-                >
-                  {busySlug === COURSE_CERTIFICATE_SLUG ? 'Generando…' : 'Descargar PDF'}
-                </button>
-              ) : null}
             </article>
           </div>
         </section>
