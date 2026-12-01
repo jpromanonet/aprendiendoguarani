@@ -95,7 +95,7 @@ export const levels: LevelInfo[] = [
     description:
       'Introducción al alfabeto, vocabulario básico, pronombres, colores, números, pluralización y diminutivos.',
     available: true,
-    totalClasses: 15,
+    totalClasses: 14,
   },
   {
     id: 2,

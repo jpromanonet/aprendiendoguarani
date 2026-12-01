@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEven
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { classes, levels } from '../data/classes'
-import { slugsForLevel } from '../data/nivel1'
+import { hasPassedAllNivel1Quizzes, slugsForLevel } from '../data/nivel1'
 import { fetchProgress } from '../lib/progress'
 import { learnedWordTotal } from '../lib/vocabulary'
 import { supabase } from '../lib/supabase'
@@ -113,7 +113,7 @@ export function CuentaPage() {
       })
     : null
   const nivel1 = levelStats.find((level) => level.nivel.slug === 'nivel-1')
-  const readyForCert = Boolean(nivel1 && nivel1.total > 0 && nivel1.done >= nivel1.total)
+  const readyForCert = hasPassedAllNivel1Quizzes(assessments)
   const nextClass = nivel1?.slugs.find((slug) => !bySlug.get(slug)?.completed)
   const nextPublished = nextClass ? classes.find((c) => c.slug === nextClass) : undefined
 
@@ -265,7 +265,10 @@ export function CuentaPage() {
                   Seguir con {nextPublished.title}
                 </Link>
               ) : readyForCert ? (
-                <p className="quiz-passed">Completaste el Nivel 1</p>
+                <p className="quiz-passed">
+                  Completaste las autoevaluaciones ·{' '}
+                  <Link to="/certificados">Ver certificado</Link>
+                </p>
               ) : (
                 <Link className="primary-btn" to="/nivel-1">
                   Ver clases

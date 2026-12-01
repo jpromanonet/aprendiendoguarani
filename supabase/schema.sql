@@ -1,4 +1,4 @@
--- Avañe'ẽ — Nivel 1 (15 clases)
+-- Avañe'ẽ — Nivel 1 (14 clases; certificado al aprobar autoeval clase 13)
 -- Correr en Supabase → SQL Editor
 
 create extension if not exists "pgcrypto";

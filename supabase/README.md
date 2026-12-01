@@ -26,9 +26,10 @@
 
 ## Reglas de negocio
 
-- Nivel 1 = **15 clases** → certificado de ese nivel
+- Nivel 1 = **14 clases** (la 15 es entrega de diplomas, no hay clase de contenido)
+- Certificado de Nivel 1 al aprobar la **última autoevaluación (clase 13)**
 - Certificado final (`curso`) cuando están emitidos los certificados de todos los niveles
-- Autoevaluación: **5 intentos absolutos** por clase (configurable en `src/data/quizzes.ts`)
+- Autoevaluación: historial de intentos por clase (configurable en `src/data/quizzes.ts`)
 - Aprobado desde **70%**
 - Cada alumno solo ve su data (RLS)
 
