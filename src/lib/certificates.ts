@@ -90,7 +90,8 @@ async function waitForFonts() {
   if ('fonts' in document) {
     try {
       await document.fonts.load("700 48px Ubuntu")
-      await document.fonts.load("400 24px Ubuntu")
+      await document.fonts.load("500 24px Ubuntu")
+      await document.fonts.load("400 22px Ubuntu")
       await document.fonts.ready
     } catch {
       // Seguir con fallback del sistema.
@@ -98,112 +99,14 @@ async function waitForFonts() {
   }
 }
 
-function paintCertificate(input: {
-  studentName: string
-  levelSlug: string
-  code: string
-  issuedAt?: string
-}) {
-  const title = certificateTitle(input.levelSlug)
-  const module = moduleLabel(input.levelSlug)
-  const issued = formatLongDate(input.issuedAt ?? new Date().toISOString())
-  const isCourse = input.levelSlug === COURSE_CERTIFICATE_SLUG
-
-  const width = 1600
-  const height = 1132
-  const canvas = document.createElement('canvas')
-  canvas.width = width
-  canvas.height = height
-  const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('No se pudo generar el certificado.')
-
-  // Fondo
-  const bg = ctx.createLinearGradient(0, 0, width, height)
-  bg.addColorStop(0, '#073428')
-  bg.addColorStop(0.45, '#0b4a3a')
-  bg.addColorStop(1, '#125c48')
-  ctx.fillStyle = bg
-  ctx.fillRect(0, 0, width, height)
-
-  // Panel interior
-  ctx.fillStyle = '#f7fbf8'
-  roundRect(ctx, 58, 58, width - 116, height - 116, 28)
-  ctx.fill()
-
-  // Marco dorado
-  ctx.strokeStyle = '#d4a017'
-  ctx.lineWidth = 4
-  roundRect(ctx, 86, 86, width - 172, height - 172, 20)
-  ctx.stroke()
-
-  // Marco interno suave
-  ctx.strokeStyle = 'rgba(7, 52, 40, 0.18)'
-  ctx.lineWidth = 1.5
-  roundRect(ctx, 108, 108, width - 216, height - 216, 16)
-  ctx.stroke()
-
-  // Marca superior
-  ctx.fillStyle = '#073428'
-  ctx.font = "700 42px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.textAlign = 'center'
-  ctx.fillText("Avañe'ẽ", width / 2, 190)
-
-  ctx.fillStyle = '#4d6b5c'
-  ctx.font = "500 22px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.fillText('Aprendiendo guaraní', width / 2, 228)
-
-  // Línea decorativa
-  ctx.strokeStyle = '#efc355'
-  ctx.lineWidth = 2
-  ctx.beginPath()
-  ctx.moveTo(width / 2 - 70, 250)
-  ctx.lineTo(width / 2 + 70, 250)
-  ctx.stroke()
-
-  ctx.fillStyle = '#6d8578'
-  ctx.font = "500 18px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.fillText(
-    isCourse ? 'Certificado de curso completo' : 'Certificado de finalización',
-    width / 2,
-    290,
-  )
-
-  ctx.fillStyle = '#073428'
-  ctx.font = "700 64px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.fillText(title, width / 2, 370)
-
-  ctx.fillStyle = '#4d6b5c'
-  ctx.font = "400 22px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.fillText('Se certifica que', width / 2, 430)
-
-  ctx.fillStyle = '#0f4d3a'
-  ctx.font = "700 48px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.fillText(input.studentName || 'Estudiante', width / 2, 500)
-
-  const body = isCourse
-    ? "completó los cuatro módulos del curso Avañe'ẽ y aprobó todos los requisitos."
-    : `completó el ${module} del curso Avañe'ẽ y aprobó las autoevaluaciones correspondientes.`
-  ctx.fillStyle = '#3d5a4c'
-  ctx.font = "400 24px Ubuntu, 'Segoe UI', sans-serif"
-  const lines = wrapLines(ctx, body, width - 360)
-  lines.forEach((line, index) => {
-    ctx.fillText(line, width / 2, 560 + index * 34)
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.decoding = 'async'
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error(`No se pudo cargar ${src}`))
+    img.src = src
   })
-
-  ctx.fillStyle = '#6d8578'
-  ctx.font = "400 20px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.fillText(`Fecha de emisión: ${issued}`, width / 2, 680)
-
-  ctx.fillStyle = '#073428'
-  ctx.font = "700 20px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.fillText(`Código: ${input.code}`, width / 2, 718)
-
-  // Pie: solo módulo
-  ctx.fillStyle = '#8aa094'
-  ctx.font = "500 18px Ubuntu, 'Segoe UI', sans-serif"
-  ctx.fillText(module, width / 2, height - 130)
-
-  return canvas
 }
 
 function roundRect(
@@ -224,6 +127,148 @@ function roundRect(
   ctx.closePath()
 }
 
+async function paintCertificate(input: {
+  studentName: string
+  levelSlug: string
+  code: string
+  issuedAt?: string
+}) {
+  const title = certificateTitle(input.levelSlug)
+  const module = moduleLabel(input.levelSlug)
+  const issued = formatLongDate(input.issuedAt ?? new Date().toISOString())
+  const isCourse = input.levelSlug === COURSE_CERTIFICATE_SLUG
+  const yaguarete = await loadImage('/images/yaguarete.png')
+
+  const width = 1600
+  const height = 1132
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('No se pudo generar el certificado.')
+
+  // Fondo cálido, poco verde
+  const bg = ctx.createLinearGradient(0, 0, width, height)
+  bg.addColorStop(0, '#f4efe4')
+  bg.addColorStop(0.55, '#f7f3ea')
+  bg.addColorStop(1, '#efe6d4')
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, width, height)
+
+  // Halo suave detrás del contenido
+  const glow = ctx.createRadialGradient(width / 2, height / 2, 80, width / 2, height / 2, 620)
+  glow.addColorStop(0, 'rgba(255, 255, 255, 0.85)')
+  glow.addColorStop(1, 'rgba(255, 255, 255, 0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, width, height)
+
+  // Marco exterior
+  ctx.strokeStyle = '#c9a227'
+  ctx.lineWidth = 5
+  roundRect(ctx, 48, 48, width - 96, height - 96, 18)
+  ctx.stroke()
+
+  // Marco interior
+  ctx.strokeStyle = 'rgba(42, 48, 40, 0.28)'
+  ctx.lineWidth = 1.5
+  roundRect(ctx, 72, 72, width - 144, height - 144, 14)
+  ctx.stroke()
+
+  // Bloque de contenido centrado verticalmente
+  const contentTop = 150
+  const jaguarH = 168
+  const jaguarW = (yaguarete.width / yaguarete.height) * jaguarH
+  const jaguarX = (width - jaguarW) / 2
+  const jaguarY = contentTop
+  ctx.drawImage(yaguarete, jaguarX, jaguarY, jaguarW, jaguarH)
+
+  let y = jaguarY + jaguarH + 42
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'alphabetic'
+
+  ctx.fillStyle = '#2a3028'
+  ctx.font = "700 44px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText("Avañe'ẽ", width / 2, y)
+
+  y += 36
+  ctx.fillStyle = '#6b6558'
+  ctx.font = "500 22px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText('Aprendiendo guaraní', width / 2, y)
+
+  y += 28
+  ctx.strokeStyle = '#c9a227'
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(width / 2 - 56, y)
+  ctx.lineTo(width / 2 + 56, y)
+  ctx.stroke()
+
+  y += 42
+  ctx.fillStyle = '#7a7468'
+  ctx.font = "500 18px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText(
+    isCourse ? 'Certificado de curso completo' : 'Certificado de finalización',
+    width / 2,
+    y,
+  )
+
+  y += 58
+  ctx.fillStyle = '#1f2420'
+  ctx.font = "700 58px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText(title, width / 2, y)
+
+  y += 48
+  ctx.fillStyle = '#6b6558'
+  ctx.font = "400 22px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText('Se certifica que', width / 2, y)
+
+  y += 52
+  ctx.fillStyle = '#1f2420'
+  ctx.font = "700 46px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText(input.studentName || 'Estudiante', width / 2, y)
+
+  // Línea bajo el nombre
+  y += 18
+  ctx.strokeStyle = 'rgba(42, 48, 40, 0.18)'
+  ctx.lineWidth = 1.5
+  const nameWidth = Math.min(
+    520,
+    Math.max(220, ctx.measureText(input.studentName || 'Estudiante').width + 40),
+  )
+  ctx.beginPath()
+  ctx.moveTo(width / 2 - nameWidth / 2, y)
+  ctx.lineTo(width / 2 + nameWidth / 2, y)
+  ctx.stroke()
+
+  y += 48
+  const body = isCourse
+    ? "completó los cuatro módulos del curso Avañe'ẽ y aprobó todos los requisitos."
+    : `completó el ${module} del curso Avañe'ẽ y aprobó las autoevaluaciones correspondientes.`
+  ctx.fillStyle = '#4a463e'
+  ctx.font = "400 24px Ubuntu, 'Segoe UI', sans-serif"
+  const lines = wrapLines(ctx, body, 980)
+  lines.forEach((line, index) => {
+    ctx.fillText(line, width / 2, y + index * 34)
+  })
+  y += lines.length * 34 + 44
+
+  ctx.fillStyle = '#7a7468'
+  ctx.font = "400 20px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText(`Fecha de emisión: ${issued}`, width / 2, y)
+
+  y += 32
+  ctx.fillStyle = '#2a3028'
+  ctx.font = "700 20px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText(`Código: ${input.code}`, width / 2, y)
+
+  // Pie centrado
+  ctx.fillStyle = '#8a8376'
+  ctx.font = "500 18px Ubuntu, 'Segoe UI', sans-serif"
+  ctx.fillText(module, width / 2, height - 88)
+
+  return canvas
+}
+
 export async function downloadCertificatePdf(input: {
   studentName: string
   levelSlug: string
@@ -231,8 +276,8 @@ export async function downloadCertificatePdf(input: {
   issuedAt?: string
 }) {
   await waitForFonts()
-  const canvas = paintCertificate(input)
-  const image = canvas.toDataURL('image/jpeg', 0.95)
+  const canvas = await paintCertificate(input)
+  const image = canvas.toDataURL('image/jpeg', 0.96)
 
   const doc = new jsPDF({ orientation: 'landscape', unit: 'pt', format: 'a4' })
   const pageW = doc.internal.pageSize.getWidth()
